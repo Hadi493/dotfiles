@@ -14,3 +14,5 @@
 # Second identity (uncomment per-machine):
 # [user]
 # 	email = hadialam852@gmail.com
+[coderabbit]
+	machineId = cli/f198d15c55754d1bb099908c3dbe4db4

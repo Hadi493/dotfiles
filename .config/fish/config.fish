@@ -4,6 +4,14 @@ if test -d $HOME/.local/bin
   fish_add_path $HOME/.local/bin
 end
 
+# rustup proxies (~/.cargo/bin): makes `rustc`/`cargo` resolve to the rustup
+# default toolchain, which carries the wasm32-unknown-unknown target. Without
+# this, /usr/bin/rustc (Arch system rustc, no wasm32 std) wins and wasm-pack
+# builds fail with "target not found in sysroot".
+if test -d $HOME/.cargo/bin
+  fish_add_path $HOME/.cargo/bin
+end
+
 # point `go install` and `cargo install` at ~/.local/bin, and keep an existing
 # editor choice.
 set -gx GOBIN $HOME/.local/bin
@@ -88,3 +96,13 @@ if command -q harness
 end
 # </HarnessCLI>
 
+
+# Pi
+fish_add_path "/home/hadi/.pi/agent/bin"
+
+# >>> grok installer >>>
+fish_add_path $HOME/.grok/bin
+# <<< grok installer <<<
+
+# kilo
+fish_add_path /home/hadi/.kilo/bin

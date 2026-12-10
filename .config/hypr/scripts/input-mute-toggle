@@ -22,9 +22,17 @@ fi
 
 pactl set-source-mute "$MIC" "$M" 2>/dev/null
 
-if [ "$M" = 1 ]; then MSG="muted"; else MSG="live"; fi
-notify-send -t 900 -i microphone-sensitivity-high \
+if [ "$M" = 1 ]; then
+    MSG="muted"; ICON=microphone-sensitivity-muted; URG=critical
+else
+    # urgency low is what gives the live state its blue accent in the OSD
+    MSG="live";  ICON=microphone-sensitivity-high;  URG=low
+fi
+notify-send -t 900 -u "$URG" -i "$ICON" \
     -h string:x-canonical-private-synchronous:mic \
     "Microphone" "$MSG"
+
+# Signal Waybar to update mic module immediately (SIGRTMIN+10)
+pkill -RTMIN+10 waybar 2>/dev/null
 
 pw-cat -p "$SND/$BEEP" 2>/dev/null &

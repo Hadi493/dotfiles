@@ -1,83 +1,124 @@
-@define-color bg #181818;
-@define-color surface #1c1c2a;
-@define-color surface2 #2a2a3e;
-@define-color border #363652;
-@define-color text #ffffff;
+/* swaync — same language as the bar: square blocks, 4 px grid, one gold
+ * accent, #ececec text, no shadows.
+ *
+ * Mirrors .config/waybar/style.css:
+ *   bg_0 #181818 (panel base; opaque - see the note on the panel below)
+ *   bg_1 #1c1c2a (a widget block)   bg_2 #2a2a3e   bg_3 #363652 (card fill)
+ *   accent #E6B450 is the only accent: checked, selected, focused, the title.
+ *   red / green / blue keep their semantic meaning (critical, success, mic).
+ *
+ * Geometry contract: border-radius 0 everywhere, 1 px hairline edges, spacing
+ * on 4 / 8 / 12 / 16. A widget is a block on the panel base, separated by 4 px
+ * of base — never by a shadow.
+ */
+
+@define-color bg_0 #181818;
+@define-color bg_1 #1c1c2a;
+@define-color bg_2 #2a2a3e;
+@define-color bg_3 #2A2A3E;
+@define-color accent #E6B450;
+@define-color text #ececec;
+@define-color text_dim alpha(@text, 0.72);
 @define-color dim #6B7B8E;
 @define-color red #FF7B85;
 @define-color green #C5E665;
-@define-color yellow #E6B450;
 @define-color blue #6DCFFF;
-@define-color magenta #E0B8FF;
-@define-color cyan #A8F0D8;
-@define-color orange #FFA375;
+@define-color white #ffffff;
 
 * {
     outline: none;
     font-family: "Iosevka Nerd Font";
-    font-size: 15px;
+    font-size: 13px;
     text-shadow: none;
     color: @text;
     background: transparent;
+    border-radius: 0;
 }
 
 /* ---- control center panel ---- */
+
+/* Opaque, unlike the bar. The bar's 0.72 scrim exists so the wallpaper reads in
+ * the gaps between ribbons; a panel has no gaps to show and only legibility to
+ * lose. At 0.97 a chat window behind it still ghosted through (measured 31,31,31
+ * over a 24,24,24 base), which at this text density reads as dirt. */
 .control-center {
-    background-color: alpha(@bg, 0.94);
-    border: 1px solid @border;
-    border-radius: 10px;
-    padding: 8px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    background-color: @bg_0;
+    border: 1px solid @bg_3;
+    border-radius: 0;
+    padding: 4px;
+    box-shadow: none;
 }
 
 /* ---- notification rows ---- */
+
+/* The list well adds a 16 px gutter of its own (swaync's layout, not CSS: a
+ * negative margin is clamped). Cards therefore sit 20 px inside the panel while
+ * the rows above them are flush - that gutter is the panel's card rhythm, and
+ * fighting it only traded one misalignment for another. What we do control is
+ * the card's own padding and the spacing between cards. */
+.control-center .control-center-list {
+    margin: 0;
+    padding: 0;
+}
+
 .control-center .notification-row .notification-background {
-    border-radius: 10px;
-    margin: 4px;
+    border-radius: 0;
+    margin: 2px 0;
+    padding: 0;
 }
 
 .notification {
-    background-color: @surface;
-    border: 1px solid @border;
-    border-radius: 10px;
+    background-color: @bg_3;
+    border: none;
+    border-left: 2px solid @bg_2;
+    border-radius: 0;
+    box-shadow: none;
+    /* swaync's built-in sheet insets the card by 20 px on each side; the panel's
+     * own rows sit 4 px from the edge, so the card looked shoved in. */
+    margin: 0;
 }
 
-.notification-content {
-    padding: 10px 12px 10px 16px;
-}
-
-.summary {
-    font-size: 1rem;
-    font-weight: bold;
-    color: @text;
-}
-
-.time {
-    font-size: 0.78rem;
-    color: @dim;
-}
-
-.body {
-    font-size: 0.95rem;
-    color: @text;
-}
-
+/* State is a 2 px left edge in the semantic colour, the same way the bar
+ * spends colour on state text and nothing else. */
 .notification.critical {
-    border-color: @red;
+    border-left: 2px solid @red;
 }
 
 .notification.low,
 .notification.normal {
-    border-color: @border;
+    border-left: 2px solid @bg_2;
 }
 
-/* ---- OSD: the floating volume/mic/level island ----
-   swaync draws the OSD in its floating-notification window, so these rules are
-   scoped to .floating-notifications and never touch the control centre.
+.notification-content {
+    padding: 8px 12px 8px 12px;
+}
 
-   The popup nests .notification-background > .notification. Only the inner
-   .notification carries the surface: styling the wrapper too drew a second,
-   larger rounded rectangle behind the first. */
+.summary {
+    font-size: 13px;
+    font-weight: bold;
+    color: @text;
+}
+
+/* #6B7B8E on the bg_3 card is 2.7:1 — too weak for an 11 px timestamp, so the
+ * time uses the dim text token instead. */
+.time {
+    font-size: 11px;
+    color: @text_dim;
+}
+
+.body {
+    font-size: 13px;
+    color: @text;
+}
+
+/* ---- OSD: the floating volume/mic/level block ----
+ * swaync draws the OSD in its floating-notification window, so these rules are
+ * scoped to .floating-notifications and never touch the control centre.
+ *
+ * The popup nests .notification-background > .notification. Only the inner
+ * .notification carries the surface: styling the wrapper too drew a second,
+ * larger rectangle behind the first.
+ */
 .floating-notifications .notification-row .notification-background {
     background: transparent;
     border: none;
@@ -87,10 +128,10 @@
     padding: 0;
 }
 
-/* The popup *window* is a fixed 360px wide and taller than the pill it holds.
-   Left alone it paints swaync's default surface behind and below the island,
-   which reads as a second, square-cornered layer - so keep it transparent and
-   let the pill be the only visible surface. */
+/* The popup window is a fixed 360 px wide and taller than the block it holds.
+ * Left alone it paints swaync's default surface behind and below the OSD, which
+ * reads as a second layer - keep it transparent and let the block be the only
+ * visible surface. */
 .floating-notifications.background,
 .floating-notifications .background {
     background: transparent;
@@ -100,43 +141,42 @@
 }
 
 .floating-notifications .notification {
-    background-color: alpha(@bg, 0.78);
-    border: 1px solid alpha(@border, 0.85);
-    border-radius: 24px;
+    background-color: @bg_3;
+    border: 1px solid @bg_2;
+    border-left: 2px solid @bg_2;
+    border-radius: 0;
 }
 
 .floating-notifications .notification-content {
-    padding: 6px 18px 6px 12px;
+    padding: 6px 16px 6px 12px;
 }
 
-/* Small caps label ("VOLUME"), then the reading as the loud element. */
+/* The popup carries the same card as the control centre: bold summary, plain
+ * body, state on the left edge. It used to render as a small-caps OSD with a
+ * gold reading, but the same window also carries ordinary notifications, so a
+ * Discord body came out gold — accent has to mean "selected", never "content". */
 .floating-notifications .summary {
-    font-size: 0.68rem;
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: 0.14em;
-    color: @dim;
+    color: @text;
 }
 
 .floating-notifications .body {
-    font-size: 1.15rem;
-    font-weight: bold;
-    color: @yellow;
+    font-size: 13px;
+    color: @text;
 }
 
-/* Mic uses urgency low, muted states use critical: give each its own accent
-   instead of the volume gold. */
-.floating-notifications .notification.low .body {
-    color: @blue;
+.floating-notifications .notification.low {
+    border-left-color: @blue;
 }
 
-.floating-notifications .notification.critical .body,
-.floating-notifications .notification.critical .summary {
-    color: @red;
+.floating-notifications .notification.critical {
+    border-left-color: @red;
 }
 
 /* The popup is an OSD, not a notification you manage: no timestamp, no close
-   button, no hover chrome. font-size 0 (not just opacity 0) is what collapses
-   the row - opacity alone leaves dead space under the reading. */
+ * button, no hover chrome. font-size 0 (not just opacity 0) is what collapses
+ * the row - opacity alone leaves dead space under the reading. */
 .floating-notifications .time,
 .floating-notifications .close-button {
     font-size: 0;
@@ -151,127 +191,166 @@
 }
 
 .close-button {
-    background-color: @surface2;
-    border-radius: 6px;
+    background-color: @bg_2;
+    border-radius: 0;
 }
 
 .close-button:hover {
     background-color: @red;
+    color: @bg_0;
 }
 
 .notification-group-header,
 .notification-group-icon {
-    font-size: 0.9rem;
-    color: @text;
+    font-size: 12px;
+    color: @dim;
 }
 
 .notification-group-collapse-button,
 .notification-group-close-all-button {
-    background-color: @surface;
-    border-radius: 6px;
+    background-color: @bg_2;
+    border-radius: 0;
 }
 
 .notification-group-collapse-button:hover {
-    background-color: @blue;
-    color: @bg;
+    background-color: @bg_3;
+    color: @text;
 }
 
 .notification-group-close-all-button:hover {
     background-color: @red;
-    color: @bg;
+    color: @bg_0;
 }
 
 /* ---- sliders ---- */
+
 trough highlight {
-    background: @blue;
+    background: @accent;
 }
 
 scale trough {
-    margin: 0rem 1rem;
-    background-color: @surface2;
-    min-height: 8px;
-    min-width: 70px;
-    border-radius: 4px;
+    margin: 0 8px;
+    background-color: @bg_2;
+    min-height: 4px;
+    min-width: 64px;
+    border-radius: 0;
 }
 
 slider {
     background-color: transparent;
 }
 
+/* The empty state's placeholder is Adwaita's two-knob graphic; at this size it
+ * reads as a broken slider. Keep swaync's "No Notifications" line, drop the art. */
+.control-center-list-placeholder image {
+    opacity: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
 tooltip {
-    background-color: @surface;
-    border: 1px solid @border;
-    border-radius: 8px;
+    background-color: @bg_0;
+    border: 1px solid @bg_3;
+    border-radius: 0;
+    padding: 4px 8px;
 }
 
 /* ---- buttons grid ---- */
+
 .widget-buttons-grid {
-    font-size: 1rem;
-    padding: 6px;
+    font-size: 13px;
+    padding: 4px;
     margin: unset;
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button {
-    background: @surface;
-    border: 1px solid @border;
-    border-radius: 8px;
+    background: @bg_2;
+    border: none;
+    border-radius: 0;
     min-width: 48px;
-    min-height: 30px;
-    padding: 6px;
-    margin: 0 3px;
-    transition: all .2s ease;
+    min-height: 28px;
+    padding: 4px 8px;
+    margin: 2px;
     color: @text;
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button:hover {
-    background: @surface2;
-    border-color: @yellow;
-    color: @yellow;
+    background: @bg_3;
+    color: @white;
 }
 
+/* checked = the badge: accent fill, dark ink. Same rule as the bar's clock. */
 .widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
-    background: alpha(@blue, 0.25);
-    border-color: @blue;
-    color: @blue;
+    background: @accent;
+    color: @bg_0;
+}
+
+/* Keyboard focus. The panel is keyboard-driven (keyboard-shortcuts is on), so
+ * focus has to be visible without stealing the accent from the "on" state: a
+ * 1 px inset ring. The ring is white on a dark block and dark on the gold
+ * badge, so it never disappears into the fill it is drawn on. */
+.widget-buttons-grid > flowbox > flowboxchild > button:focus,
+.widget-title > button:focus,
+.close-button:focus,
+.notification-group-collapse-button:focus,
+.notification-group-close-all-button:focus {
+    box-shadow: inset 0 0 0 1px @white;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked:focus,
+.widget-dnd > switch:checked:focus {
+    box-shadow: inset 0 0 0 2px @bg_0;
+}
+
+.widget-dnd > switch:focus {
+    box-shadow: inset 0 0 0 1px @white;
+}
+
+/* Nothing in the panel is disabled today, but a control that can be is greyed
+ * rather than left looking live. */
+.widget-buttons-grid > flowbox > flowboxchild > button:disabled,
+.widget-title > button:disabled {
+    background: @bg_1;
+    color: @dim;
 }
 
 /* ---- mpris ---- */
-@define-color mpris-overlay alpha(@bg, 0.85);
 
 .widget-mpris .widget-mpris-player {
-    padding: 12px;
-    margin: 6px;
-    background-color: @surface;
-    border-radius: 10px;
-    border: 1px solid @border;
+    padding: 8px;
+    margin: 4px;
+    background-color: @bg_2;
+    border-radius: 0;
+    border: none;
 }
 
 .widget-mpris .widget-mpris-player .widget-mpris-album-art {
-    border-radius: 8px;
+    border-radius: 0;
 }
 
 .widget-mpris .widget-mpris-player .widget-mpris-title {
     font-weight: bold;
-    font-size: 1.05rem;
+    font-size: 13px;
     color: @text;
     margin: 0 8px 4px 8px;
 }
 
 .widget-mpris .widget-mpris-player .widget-mpris-subtitle {
-    font-size: 0.9rem;
+    font-size: 12px;
     color: @dim;
 }
 
 /* ---- volume ---- */
+
 .widget-volume {
-    padding: 6px;
+    padding: 4px;
     margin: unset;
-    font-size: 1.1rem;
+    font-size: 13px;
 }
 
 .widget-volume > box > button {
     border: none;
-    color: @orange;
+    color: @accent;
 }
 
 .per-app-volume {
@@ -280,65 +359,73 @@ tooltip {
 }
 
 /* ---- do not disturb ---- */
+
 .widget-dnd {
     font-weight: bold;
     margin: unset;
-    padding: 12px 15px;
+    padding: 8px 12px;
 }
 
 .widget-dnd > switch {
-    border-radius: 10px;
-    background: @surface2;
-    border: 1px solid @border;
+    border-radius: 0;
+    background: @bg_2;
+    border: 1px solid @bg_3;
     padding: 2px;
 }
 
 .widget-dnd > switch:checked {
-    background: @green;
-    border-color: @green;
+    background: @accent;
+    border-color: @accent;
 }
 
 .widget-dnd > switch slider {
     background: @text;
-    border-radius: 8px;
-    min-width: 18px;
-    min-height: 18px;
+    border-radius: 0;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+.widget-dnd > switch:checked slider {
+    background: @bg_0;
 }
 
 /* ---- title ---- */
+
 .widget-title {
     font-weight: bold;
-    padding: 10px 15px;
+    padding: 8px 12px;
 }
 
+/* A heading is not a state: gold belongs to controls that are on. */
 .widget-title > label {
-    font-size: 1.2rem;
-    color: @yellow;
+    font-size: 12px;
+    font-weight: bold;
+    color: @dim;
+    letter-spacing: 0.14em;
 }
 
 .widget-title > button {
-    background: @surface2;
-    border: 1px solid @border;
-    border-radius: 6px;
-    padding: 0 6px;
-    transition: all .2s ease;
+    background: @bg_2;
+    border: none;
+    border-radius: 0;
+    padding: 2px 8px;
     color: @text;
 }
 
 .widget-title > button:hover {
     background: @red;
-    border-color: @red;
-    color: @bg;
+    color: @bg_0;
 }
 
 /* ---- shared widget surfaces ---- */
+
 .widget-volume,
 .widget-dnd,
 .widget-title,
 .widget-buttons-grid {
-    background-color: @surface;
-    border: 1px solid @border;
-    margin: 5px;
+    background-color: @bg_1;
+    border: none;
+    margin: 4px 0;
     padding: 8px;
-    border-radius: 10px;
+    border-radius: 0;
 }

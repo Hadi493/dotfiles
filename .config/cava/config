@@ -1,19 +1,21 @@
 [color]
 background = 'default'
-foreground = '#6DCFFF'
+foreground = '#E6B450'
 
-; gradient = 0
+; One ramp, not a rainbow: bars leave the block colour (bg_3) and arrive at
+; the single accent. A blue->gold->orange sweep spent three accents on one
+; surface, which the design language reserves for state only.
 gradient = 1
-gradient_color_1 = '#6DCFFF'
+gradient_color_1 = '#363652'
 gradient_color_2 = '#E6B450'
-gradient_color_3 = '#FFA375'
+gradient_color_3 = '#E6B450'
 
 horizontal_gradient = 0
 ; horizontal_gradient = 1
-horizontal_gradient_color_1 = '#6DCFFF'
+horizontal_gradient_color_1 = '#363652'
 horizontal_gradient_color_2 = '#E6B450'
-horizontal_gradient_color_3 = '#FFA375'
+horizontal_gradient_color_3 = '#E6B450'
 horizontal_gradient_color_4 = '#E6B450'
-horizontal_gradient_color_5 = '#6DCFFF'
+horizontal_gradient_color_5 = '#363652'
 
 

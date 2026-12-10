@@ -1,35 +1,68 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 34,
-    "spacing": 6,
-    "margin": "6 10 0 10",
+    "height": 38,
+    "spacing": 0,
+    "margin": "0",
+    "reload_style_on_change": true,
+
     "modules-left": [
-        "hyprland/workspaces"
+        "custom/in#bg1",
+        "hyprland/workspaces",
+        "custom/cut#bg1"
     ],
+
     "modules-center": [
-        "clock"
-    ],
-    "modules-right": [
+        "custom/in#bg1",
+        "temperature",
+
+        "custom/in#bg2",
+        "memory",
+
+        "custom/in#bg3",
+        "cpu",
+        "custom/badge-in",
+        "clock",
+        "custom/badge-out",
+        "clock#date",
+
+        "custom/out#bg3",
+        "network",
+        "custom/out#bg2",
+
         "custom/notification",
         "custom/clipboard",
-        "network",
-        "pulseaudio",
-        "custom/mic",
-        "cpu",
-        "memory",
-        "temperature",
-        "tray",
-        "custom/updates",
-        "custom/power"
+        "custom/cut#bg1"
     ],
+
+    "modules-right": [
+        "custom/from#bg2",
+        "pulseaudio",
+
+        "custom/in#bg3",
+        "custom/mic",
+        "custom/updates",
+
+        "tray",
+        "custom/power",
+        "custom/cut#bg3"
+    ],
+
     "hyprland/workspaces": {
         "disable-scroll": true,
         "all-outputs": true,
         "active-only": false,
         "on-click": "activate",
-        "format": "{name}"
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "format": "{icon}",
+        "format-icons": {
+            "active": "\ueaab",
+            "default": "\ueb8a"
+        }
     },
+
     "clock": {
         "interval": 1,
         "format": "{:%I:%M %p}",
@@ -56,6 +89,13 @@
             "on-scroll-down": "shift_down"
         }
     },
+
+    "clock#date": {
+        "interval": 60,
+        "format": "󰃭 {:%d/%m}",
+        "tooltip-format": "<big>{:%A %d %B %Y}</big>"
+    },
+
     "custom/notification": {
         "exec": "~/.config/waybar/scripts/notification_indicator.sh",
         "return-type": "json",
@@ -103,8 +143,8 @@
         "interval": 10
     },
     "tray": {
-        "icon-size": 18,
-        "spacing": 6
+        "icon-size": 16,
+        "spacing": 4
     },
     "custom/updates": {
         "exec": "~/.config/waybar/scripts/updates.sh",
@@ -128,5 +168,16 @@
         "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
         "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -5%",
         "tooltip": true
-    }
+    },
+
+    "custom/in#bg1": { "format": "\ue0b2", "tooltip": false },
+    "custom/in#bg2": { "format": "\ue0b2", "tooltip": false },
+    "custom/in#bg3": { "format": "\ue0b2", "tooltip": false },
+    "custom/out#bg2": { "format": "\ue0b0", "tooltip": false },
+    "custom/out#bg3": { "format": "\ue0b0", "tooltip": false },
+    "custom/cut#bg1": { "format": "\ue0b0", "tooltip": false },
+    "custom/cut#bg3": { "format": "\ue0b0", "tooltip": false },
+    "custom/from#bg2": { "format": "\ue0b2", "tooltip": false },
+    "custom/badge-in": { "format": "\ue0b2", "tooltip": false },
+    "custom/badge-out": { "format": "\ue0b0", "tooltip": false }
 }

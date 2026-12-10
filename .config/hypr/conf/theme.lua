@@ -27,9 +27,9 @@ hl.config({
         },
 
         blur = {
-            -- Enabled only so the OSD layer rule below can frost the island.
-            -- No window rule asks for blur, so tiled clients stay sharp.
-            enabled   = true,
+            -- Off on purpose. The only consumer was the OSD layer rule below,
+            -- and a frosted backdrop fights the hard-edged block language the
+            enabled   = false,
             size      = 4,
             passes    = 2,
             vibrancy  = 0.1696,
@@ -77,13 +77,6 @@ hl.config({
     },
 })
 
--- The OSD is swaync's floating-notification layer. Two rules, both scoped to
--- that namespace: a frosted backdrop for the island itself (its CSS paints a
--- translucent rounded rectangle, so the blur shows through) and no rounding
--- change elsewhere. Transparent pixels are ignored so only the island blurs.
-hl.layer_rule({
-    name         = "osd-blur",
-    match        = { namespace = "swaync-notification-window" },
-    blur         = true,
-    ignore_alpha = 0.2,
-})
+-- The OSD (swaync's floating-notification layer) is deliberately NOT blurred.
+-- Its CSS paints an opaque-enough square block, so there is nothing to frost;
+-- blurring it only softened the edge that the design language keeps hard.

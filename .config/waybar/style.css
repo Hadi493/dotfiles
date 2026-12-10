@@ -1,119 +1,282 @@
-/* Waybar — Gruber Darker Ayu, minimal islands. */
+/* Waybar — MechaBar-style ribbon in the Gruber Darker Ayu palette.
+ *
+ * Structure (after MechaBar): every module is a solid colour block. Inside a
+ * group, blocks are joined by Powerline glyphs, not by gaps — a block starts with U+E0B2
+ * (left-pointing wedge, ink = the block's own colour) and ends with U+E0B0
+ * (right-pointing wedge, ink = the colour being left). The glyph's *background*
+ * is the neighbouring colour, which is what keeps the transition seamless.
+ * Groups are separated by bare wallpaper, not by a colour.
+ *
+ * The wedges are font glyphs, so their depth follows the font size, not the bar
+ * height: Iosevka's Powerline ink is 1.264 em tall and 0.529 em wide, i.e. a
+ * 2.4:1 slope. 23.7 px gives 30 px of ink — exactly the 38 px bar minus the
+ * 2 x 4 px margin. Change the bar height and this number has to move with it.
+ *
+ * Palette comes from the repo (tmux.conf / swaync / kitty gruber-darker-ayu):
+ *   bg #181818  bg+1 #1c1c2a  bg+2 #2a2a3e  bg+3 #363652  accent #E6B450
+ *   text #ececec (not #ffffff)
+ *
+ * There is no solid bar background — only a 72 % #0d0d0d scrim, so the
+ * wallpaper still reads through the gaps but cannot shout over the blocks.
+ * The "cut"/"from" dividers use a transparent background on purpose: that is
+ * what shapes a cluster's pointed end against the scrim.
+ */
+
+@define-color bg_0 #181818;
+@define-color bg_1 #1c1c2a;
+@define-color bg_2 #2a2a3e;
+@define-color bg_3 #363652;
+@define-color accent #E6B450;
+@define-color fg #ececec;
+@define-color fg_dim alpha(#ececec, 0.72);
+@define-color white #ffffff;
+@define-color red #ff7b85;
+/* no solid backdrop: the wallpaper stays visible, just held back */
+@define-color scrim alpha(#0d0d0d, 0.72);
 
 * {
     border: none;
     border-radius: 0;
     font-family: "Iosevka Nerd Font";
-    font-size: 14px;
+    font-size: 13px;
     min-height: 0;
-}
-
-window#waybar {
-    background-color: transparent;
-    color: #ffffff;
-}
-
-.modules-left,
-.modules-center,
-.modules-right {
-    background: rgba(24, 24, 24, 0.82);
-    border: 1px solid #363652;
-    border-radius: 10px;
-    padding: 2px 8px;
-    margin: 0 2px;
-}
-
-.modules-center {
-    padding: 2px 16px;
-}
-
-/* ---------------- left: workspaces ---------------- */
-#workspaces {
-    margin: 0;
     padding: 0;
-    background: transparent;
+    margin: 0;
+}
+
+/* Translucent scrim instead of a solid bar. The scrim goes on the window, so it
+ * covers the full 38 px including the 4 px margin; the inner box keeps that
+ * margin so the blocks themselves stay off the screen edge. Painting the scrim
+ * on the box instead leaves a bare wallpaper line along the top and bottom. */
+window#waybar {
+    background-color: @scrim;
+    color: @fg;
+}
+
+window#waybar > box {
+    margin: 4px;
+    background-color: transparent;
+}
+
+.module {
+    padding: 0 24px;
+}
+
+/* ---------------------------------------------------------------- dividers */
+
+#custom-in,
+#custom-out,
+#custom-cut,
+#custom-from,
+#custom-badge-in,
+#custom-badge-out {
+    font-size: 23.7px;
+    padding: 0;
+    margin: 0;
+    background-repeat: no-repeat;
+}
+
+/* left wedge: ink = the block that starts here */
+#custom-in.bg1  { color: @bg_1; }
+#custom-in.bg2  { color: @bg_2; background-color: @bg_1; }
+#custom-in.bg3  { color: @bg_3; background-color: @bg_2; }
+
+/* right wedge: ink = the block that ends here, background = what follows */
+#custom-out.bg3  { color: @bg_3; background-color: @bg_2; }
+#custom-out.bg2  { color: @bg_2; background-color: @bg_1; }
+
+/* right wedge straight into the scrim */
+#custom-cut.bg1  { color: @bg_1; }
+#custom-cut.bg3  { color: @bg_3; }
+
+/* restart a block after a gap: a left wedge whose ink is the block colour and
+ * whose background is transparent, so nothing is painted over the scrim. Use
+ * this — never custom/in#bgN — at the first module of a cluster. */
+#custom-from.bg2 { color: @bg_2; }
+
+/* The badge's two wedges carry bg_3, so the accent block grows out of the cpu
+ * block and tapers back into the date block. With a transparent background they
+ * left a 20 px hole of scrim on each side (measured 873-892 and 993-1012). */
+#custom-badge-in,
+#custom-badge-out {
+    color: @accent;
+    background-color: @bg_3;
+}
+
+/* -------------------------------------------------------------- workspaces */
+
+#workspaces {
+    background-color: @bg_1;
+    padding: 0 4px;
 }
 
 #workspaces button {
-    padding: 2px 8px;
-    margin: 2px 2px;
+    padding: 0 20px;
+    margin: 0;
     background: transparent;
-    color: #6DCFFF;
-    border-radius: 6px;
-    transition: background 0.15s ease;
+    color: @fg;
+    font-size: 15px;
 }
 
 #workspaces button:hover {
-    background: rgba(109, 207, 255, 0.18);
+    color: @accent;
 }
 
 #workspaces button.active {
-    background: #E6B450;
-    color: #181818;
-    font-weight: bold;
+    color: @accent;
+    font-size: 20px;
 }
 
 #workspaces button.urgent {
-    background: #FF7B85;
-    color: #181818;
+    color: @red;
 }
 
-/* ---------------- center: clock ---------------- */
-#clock {
-    color: #E6B450;
-    font-weight: bold;
-}
+/* ------------------------------------------------------------------ centre */
 
-/* ---------------- right ---------------- */
+#temperature,
+#memory,
+#cpu,
+#clock.date,
+#network,
 #custom-notification,
 #custom-clipboard,
-#custom-updates,
-#custom-power,
-#network,
 #pulseaudio,
-#cpu,
-#memory {
-    padding: 0 8px;
-    margin: 0 1px;
-    border-radius: 6px;
+#custom-mic,
+#custom-updates {
+    color: @fg;
 }
 
-#custom-notification { color: #6DCFFF; }
-#custom-notification.notification { color: #C5E665; }
-#custom-notification.dnd-notification { color: #E6B450; }
-#custom-notification.none { color: #6B7B8E; }
-
-#custom-clipboard { color: #E0B8FF; }
-#custom-updates { color: #C5E665; }
-#custom-power { color: #FF7B85; font-size: 16px; }
-
-#network { color: #6DCFFF; }
+/* state colours keep their meaning; everything else is neutral like the
+ * reference, where the palette lives in the block backgrounds. */
+#temperature.critical,
+#temperature.warning,
+#memory.critical,
+#memory.warning,
+#cpu.critical,
+#cpu.warning,
 #network.disconnected,
-#network.disabled { color: #FF7B85; }
+#network.disabled,
+#pulseaudio.muted,
+#custom-mic.muted {
+    color: @red;
+}
 
-#pulseaudio { color: #FFA375; }
-#pulseaudio.muted { color: #FF7B85; }
-#custom-mic { color: #E0B8FF; }
-#custom-mic.muted { color: #FF7B85; }
+#custom-notification.dnd-notification {
+    color: @accent;
+}
+#custom-notification.none {
+    color: @fg_dim;
+}
 
-#cpu { color: #C5E665; }
-#memory { color: #E0B8FF; }
+#temperature {
+    background-color: @bg_1;
+}
+
+#memory {
+    background-color: @bg_2;
+}
+
+#cpu {
+    background-color: @bg_3;
+}
+
+/* the accent badge */
+#clock {
+    background-color: @accent;
+    color: @bg_0;
+    font-weight: bold;
+    padding: 0 24px;
+}
+
+#clock.date {
+    background-color: @bg_3;
+    font-weight: normal;
+}
+
+#network {
+    background-color: @bg_2;
+}
+
+/* ------------------------------------------------------------------- right */
+
+#custom-notification,
+#custom-clipboard {
+    background-color: @bg_1;
+}
+
+#pulseaudio {
+    background-color: @bg_2;
+}
+
+#custom-mic,
+#custom-updates {
+    background-color: @bg_3;
+}
 
 #tray {
-    padding: 0 6px;
-    margin: 0 1px;
+    background-color: @bg_3;
+    padding: 0 8px;
 }
-
 #tray > .passive {
     -gtk-icon-effect: dim;
 }
-
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
 }
 
+/* The power glyph closes the right-hand ribbon: same bg_3 as the tray, accent
+ * ink, and the cluster's cut wedge ends it at the screen edge. Floating it on
+ * the scrim left a stranded icon and an unresolved right edge. */
+#custom-power {
+    background-color: @bg_3;
+    color: @accent;
+    font-size: 16px;
+    padding: 0 16px;
+}
+
+/* ------------------------------------------------------------------- hover */
+
+/* A block cannot take a hover fill: its seams are painted by the neighbouring
+ * divider modules, so any background change opens a colour step at the wedge.
+ * Interactive blocks therefore answer the pointer by brightening their label —
+ * #ececec to #ffffff — and pressing tints it with the accent. The clock badge
+ * has no hover at all (dark text on gold: a label shift is invisible, and a
+ * background shift would break both of its wedges); that is the one deliberate
+ * exception. */
+
+#network:hover,
+#pulseaudio:hover,
+#custom-mic:hover,
+#custom-updates:hover,
+#custom-notification:hover,
+#custom-clipboard:hover,
+#clock.date:hover {
+    color: @white;
+}
+
+#network:active,
+#pulseaudio:active,
+#custom-mic:active,
+#custom-updates:active,
+#custom-notification:active,
+#custom-clipboard:active,
+#clock.date:active {
+    color: @accent;
+}
+
+#custom-power:hover {
+    color: @white;
+}
+
+/* ---------------------------------------------------------------- tooltips */
+
 tooltip {
-    background: rgba(24, 24, 24, 0.95);
-    border: 1px solid #363652;
-    border-radius: 8px;
+    background-color: @bg_0;
+    border: 2px solid @bg_3;
+    border-radius: 0;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 4px 8px;
 }

@@ -2,9 +2,9 @@
     base:      #181818;
     mantle:    #0d0d0d;
     crust:     #0d0d0d;
-    text:      #ffffff;
+    text:      #ececec;
     subtext0:  #6B7B8E;
-    subtext1:  #ffffff;
+    subtext1:  #ececec;
     surface0:  #1c1c2a;
     surface1:  #2a2a3e;
     surface2:  #363652;
@@ -25,10 +25,10 @@
     mauve:     #E0B8FF;
     pink:      #E0B8FF;
     flamingo:  #FFA375;
-    rosewater: #ffffff;
+    rosewater: #ececec;
 
     font: "Iosevka Nerd Font 14";
-    border-radius: 10px;
+    border-radius: 0px;
 }
 
 configuration {
@@ -47,16 +47,16 @@ window {
     enabled: true;
     cursor: "default";
     spacing: 0px;
-    border-radius: @border-radius;
+    border-radius: 0px;
     background-color: @base;
-    border: 2px solid;
-    border-color: @gold;
+    border: 1px solid;
+    border-color: @surface2;
 }
 
 mainbox {
     enabled: true;
     spacing: 8px;
-    padding: 10px;
+    padding: 12px;
     orientation: vertical;
     children: ["listbox", "inputbar"];
     background-color: transparent;
@@ -64,11 +64,11 @@ mainbox {
 
 inputbar {
     enabled: true;
-    padding: 10px 12px;
+    padding: 8px 12px;
     spacing: 8px;
     background-color: @surface0;
     text-color: @text;
-    border-radius: @border-radius;
+    border-radius: 0px;
     children: ["entry"];
 }
 
@@ -114,7 +114,7 @@ element {
     cursor: pointer;
     background-color: @surface0;
     color: @text;
-    border-radius: @border-radius;
+    border-radius: 0px;
 }
 
 element selected.normal {
@@ -140,10 +140,10 @@ element-text {
 }
 
 error-message {
-    padding: 15px;
+    padding: 16px;
     text-color: @red;
     background-color: @base;
-    border-radius: @border-radius;
+    border-radius: 0px;
     children: ["textbox"];
 }
 

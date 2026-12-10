@@ -233,3 +233,7 @@ bind("SUPER + ALT + R", hl.dsp.exec_cmd(DOT .. "/scripts/rotate-active-monitor n
 bind("SUPER + ALT + SHIFT + R", hl.dsp.exec_cmd(DOT .. "/scripts/rotate-active-monitor reset"), { description = "Reset monitor rotation" })
 bind("CTRL + ALT + R", hl.dsp.exec_cmd(DOT .. "/scripts/rotate-active-monitor next"), { description = "Rotate monitor 90° (alt)" })
 bind("CTRL + ALT + SHIFT + R", hl.dsp.exec_cmd(DOT .. "/scripts/rotate-active-monitor reset"), { description = "Reset monitor rotation (alt)" })
+
+-- Recovery keybind to force display power on (DPMS wake for HDMI/DP-to-VGA adapter)
+bind(mainMod .. " + SHIFT + D", hl.dsp.dpms("on"), { description = "Force DPMS display power on" })
+

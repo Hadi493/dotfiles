@@ -1,6 +1,6 @@
 local P = {}
 
-P.quran = "~/opt/r-quran/R-Quran-x86_64.AppImage"
+P.quran = "~/.local/bin/R-Quran-x86_64.AppImage"
 P.terminal = "kitty"
 P.herdr = "kitty herdr"
 P.audiosettings = "pavucontrol"
@@ -25,7 +25,7 @@ P.colorPicker = "hyprpicker"
 P.fsc = "nbfc set -s 100 || nbfc set -a"
 P.setup_workspace = "~/dotfiles/.config/hypr/scripts/workspace-setup"
 
-P.default_wall = "~/dotfiles/.config/hypr/scripts/set_wallpaper ~/Pictures/wall.jpg"
+P.default_wall = "~/dotfiles/.config/hypr/scripts/set_wallpaper ~/Pictures/def-wall.png"
 
 P.web_game_ev = "brave-origin --profile-directory=Default --app=https://ev.io"
 

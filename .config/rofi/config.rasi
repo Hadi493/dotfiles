@@ -2,7 +2,7 @@ configuration {
     modi: "drun,run,window";
     show-icons: true;
     icon-theme: "Papirus-Dark";
-    font: "Iosevka Nerd Font Mono 14";
+    font: "Iosevka Nerd Font Mono 13";
     display-drun: "󰀻 Apps";
     display-run: " Run";
     display-window: "󰖯 Windows";
@@ -30,9 +30,9 @@ configuration {
     base:      #181818;
     mantle:    #0d0d0d;
     crust:     #0d0d0d;
-    text:      #ffffff;
+    text:      #ececec;
     subtext0:  #6B7B8E;
-    subtext1:  #ffffff;
+    subtext1:  #ececec;
     surface0:  #1c1c2a;
     surface1:  #2a2a3e;
     surface2:  #363652;
@@ -53,7 +53,7 @@ configuration {
     mauve:     #E0B8FF;
     pink:      #E0B8FF;
     flamingo:  #FFA375;
-    rosewater: #ffffff;
+    rosewater: #ececec;
 }
 
 window {
@@ -62,11 +62,11 @@ window {
     anchor: center;
     fullscreen: false;
     width: 600px;
-    border-radius: 10px;
+    border-radius: 0px;
     cursor: "default";
     background-color: @base;
-    border: 2px solid;
-    border-color: @gold;
+    border: 1px solid;
+    border-color: @surface2;
     padding: 4px;
 }
 
@@ -76,7 +76,7 @@ mainbox {
     margin: 0px;
     padding: 20px;
     border: 0px solid;
-    border-radius: 10px;
+    border-radius: 0px;
     background-color: transparent;
     children: [ "inputbar", "listview" ];
 }
@@ -85,9 +85,9 @@ inputbar {
     enabled: true;
     spacing: 12px;
     margin: 0px;
-    padding: 14px 16px;
+    padding: 12px 16px;
     border: 0px solid;
-    border-radius: 10px;
+    border-radius: 0px;
     background-color: @surface0;
     text-color: @text;
     children: [ "prompt", "entry" ];
@@ -97,9 +97,9 @@ prompt {
     enabled: true;
     background-color: @gold;
     text-color: @base;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font: "Iosevka Nerd Font Mono Bold 14";
+    padding: 8px 16px;
+    border-radius: 0px;
+    font: "Iosevka Nerd Font Mono Bold 13";
 }
 
 entry {
@@ -136,7 +136,7 @@ listview {
 scrollbar {
     handle-width: 5px;
     handle-color: @surface2;
-    border-radius: 8px;
+    border-radius: 0px;
     background-color: @surface0;
 }
 
@@ -144,9 +144,9 @@ element {
     enabled: true;
     spacing: 12px;
     margin: 0px;
-    padding: 12px 14px;
+    padding: 12px 16px;
     border: 0px solid;
-    border-radius: 10px;
+    border-radius: 0px;
     background-color: transparent;
     text-color: @text;
     cursor: pointer;
@@ -227,7 +227,7 @@ mode-switcher{
 button {
     padding: 8px 16px;
     border: 0px solid;
-    border-radius: 8px;
+    border-radius: 0px;
     background-color: @surface0;
     text-color: @text;
     cursor: pointer;

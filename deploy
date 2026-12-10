@@ -282,12 +282,6 @@ disable_swaync() {
     pkill -x swaync 2>/dev/null || true
 }
 
-enable_osd() {
-    echo "Enabling hadi-osd (dynamic island)..."
-    systemctl --user enable "$DOTFILES_DIR/osd-daemon/hadi-osd.service" 2>/dev/null || true
-    systemctl --user start hadi-osd.service 2>/dev/null || true
-}
-
 link_config() {
     link_bash
     link_fastfetch
@@ -316,7 +310,6 @@ link_config() {
     link_pipewire
     link_fonts
     enable_swaync
-    enable_osd
 }
 
 link_bin() {
@@ -405,7 +398,6 @@ Commands:
   tmux       Link Tmux configuration
   nob        Install nob.h into /usr/include (needs root; not in all)
   noswaync   Mask swaync (Noctalia-only, legacy; personal uses swaync)
-  osd        Enable hadi-osd dynamic island daemon
 
 EOF
 }
@@ -455,7 +447,6 @@ case "$cmd" in
     tmux           ) link_tmux      ;;
     nob            ) link_nob       ;;
     noswaync       ) disable_swaync ;;
-    osd            ) enable_osd     ;;
     -h|--help|help ) usage          ;;
     *              )
         usage
