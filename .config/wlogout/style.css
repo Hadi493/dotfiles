@@ -6,6 +6,7 @@
  * uses in the bar and a checked toggle uses in swaync.
  *
  * Tokens are repeated per surface because GTK CSS has no custom properties;
+ * keep them in sync with the bar's @define-color block.
  */
 
 @define-color bg_0 #181818;

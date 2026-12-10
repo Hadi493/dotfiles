@@ -29,6 +29,7 @@ hl.config({
         blur = {
             -- Off on purpose. The only consumer was the OSD layer rule below,
             -- and a frosted backdrop fights the hard-edged block language the
+            -- bar, swaync and the launchers share.
             enabled   = false,
             size      = 4,
             passes    = 2,

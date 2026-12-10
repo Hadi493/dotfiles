@@ -23,7 +23,6 @@ config.fish        shipped: PATH, tool hooks, colours, greeting
 | `functions/` | `bind_M_n_history`, `fzf/*`. |
 | `fish_variables` | Universal variables — ignored, never commit. |
 
-
 ## Check
 
 ```bash

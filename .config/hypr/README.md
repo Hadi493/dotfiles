@@ -4,7 +4,6 @@ The live desktop is a plain Hyprland session loaded from this repository.
 There is no Ryoku, no Quickshell shell, no `ryogami`/matugen integration and no
 display manager. `~/dotfiles` is the only config source.
 
-
 ## Boot and deploy
 
 Log in on a TTY and start the compositor:
@@ -346,4 +345,4 @@ the patched Waybar build, and any `qs -c shell` or `ryoku-cmd-*` command.
   so paper mode is no longer dimmed.
 - **Monitor defaults.** `hyprland.lua` hardcodes this machine's `eDP-1`
   1920x1080 panel. Put per-machine output changes in
-  `~/.config/hypr/monitors.local.lua` (gitignored), never in the tracked tree;
+  `~/.config/hypr/monitors.local.lua` (gitignored), never in the tracked tree.

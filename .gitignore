@@ -7,6 +7,7 @@
 hypr/.cache/
 .cache/url_launcher/
 .config/hypr/monitors.conf
+# per-machine monitor override
 .config/hypr/monitors.local.lua
 # local-only shell/env overrides and secrets.
 # NB: `*.local` also matches the `.local/` directory in this repo, so that

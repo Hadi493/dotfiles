@@ -4,6 +4,7 @@
 #   ./bootstrap/verify.sh          # summary, non-zero exit on failure
 #   ./bootstrap/verify.sh -v       # list every check
 #
+# Automated invariants:
 #   INV-1  every ~/dotfiles/... reference resolves
 #   INV-2  ~/.config/hypr is a directory with an installed loader
 #   INV-3  no bind bypasses the bind() wrapper
