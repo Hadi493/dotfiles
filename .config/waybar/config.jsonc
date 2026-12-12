@@ -7,9 +7,7 @@
     "reload_style_on_change": true,
 
     "modules-left": [
-        "custom/in#bg1",
-        "hyprland/workspaces",
-        "custom/cut#bg1"
+        "hyprland/workspaces"
     ],
 
     "modules-center": [
@@ -36,31 +34,24 @@
     ],
 
     "modules-right": [
-        "custom/from#bg2",
+        "custom/from#bg1",
         "pulseaudio",
 
-        "custom/in#bg3",
+        "custom/in#bg2",
         "custom/mic",
-        "custom/updates",
 
+        "custom/in#bg3",
+        "custom/updates",
         "tray",
-        "custom/power",
-        "custom/cut#bg3"
+        "custom/power"
     ],
 
     "hyprland/workspaces": {
         "disable-scroll": true,
-        "all-outputs": true,
+        "all-outputs": false,
         "active-only": false,
         "on-click": "activate",
-        "persistent-workspaces": {
-            "*": 5
-        },
-        "format": "{icon}",
-        "format-icons": {
-            "active": "\ueaab",
-            "default": "\ueb8a"
-        }
+        "format": "{id}"
     },
 
     "clock": {
@@ -176,8 +167,7 @@
     "custom/out#bg2": { "format": "\ue0b0", "tooltip": false },
     "custom/out#bg3": { "format": "\ue0b0", "tooltip": false },
     "custom/cut#bg1": { "format": "\ue0b0", "tooltip": false },
-    "custom/cut#bg3": { "format": "\ue0b0", "tooltip": false },
-    "custom/from#bg2": { "format": "\ue0b2", "tooltip": false },
+    "custom/from#bg1": { "format": "\ue0b2", "tooltip": false },
     "custom/badge-in": { "format": "\ue0b2", "tooltip": false },
     "custom/badge-out": { "format": "\ue0b0", "tooltip": false }
 }

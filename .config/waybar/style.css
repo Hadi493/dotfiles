@@ -16,6 +16,14 @@
  *   bg #181818  bg+1 #1c1c2a  bg+2 #2a2a3e  bg+3 #363652  accent #E6B450
  *   text #ececec (not #ffffff)
  *
+ * Both side clusters are light at the screen edge and step down toward the
+ * centre: the left holds bg_3 at the left edge and descends bg_2 -> bg_1 as it
+ * approaches the centre gap (one shade per workspace), the right holds bg_3 at
+ * the right edge and descends bg_2 -> bg_1 inward. The centre peaks at the
+ * accent clock, then descends again. The workspaces tab closes in a point and
+ * the right cluster stops square at the screen edge; the centre and the right
+ * cluster's inner edge use custom/cut or custom/from to taper into the scrim.
+ *
  * There is no solid bar background — only a 72 % #0d0d0d scrim, so the
  * wallpaper still reads through the gaps but cannot shout over the blocks.
  * The "cut"/"from" dividers use a transparent background on purpose: that is
@@ -45,16 +53,20 @@
 }
 
 /* Translucent scrim instead of a solid bar. The scrim goes on the window, so it
- * covers the full 38 px including the 4 px margin; the inner box keeps that
- * margin so the blocks themselves stay off the screen edge. Painting the scrim
- * on the box instead leaves a bare wallpaper line along the top and bottom. */
+ * covers the full 38 px; the inner box keeps a 4 px inset above and below so
+ * the blocks sit inside the strip, but runs flush left and right so the
+ * ribbon's ends meet the screen edges. Painting the scrim on the box instead
+ * leaves a bare wallpaper line along the top and bottom. */
 window#waybar {
     background-color: @scrim;
     color: @fg;
 }
 
 window#waybar > box {
-    margin: 4px;
+    /* Vertical inset only: the blocks run flush to the left and right screen
+     * edges, so the ribbon's outer points meet the edge instead of leaving a
+     * black notch between the tip and the bezel. */
+    margin: 4px 0;
     background-color: transparent;
 }
 
@@ -76,23 +88,20 @@ window#waybar > box {
     background-repeat: no-repeat;
 }
 
-/* left wedge: ink = the block that starts here */
+/* left wedge: ink = the block that starts here. Inside a cluster it sits on the
+ * previous block's colour, which is what makes the seam continuous. */
 #custom-in.bg1  { color: @bg_1; }
 #custom-in.bg2  { color: @bg_2; background-color: @bg_1; }
 #custom-in.bg3  { color: @bg_3; background-color: @bg_2; }
 
-/* right wedge: ink = the block that ends here, background = what follows */
+/* right wedge: ink = the block that ends here, background = what follows. On
+ * the centre cluster it points the seam toward the badge. */
 #custom-out.bg3  { color: @bg_3; background-color: @bg_2; }
 #custom-out.bg2  { color: @bg_2; background-color: @bg_1; }
 
-/* right wedge straight into the scrim */
+/* cluster ends against the scrim: the outermost block tapers to a point */
 #custom-cut.bg1  { color: @bg_1; }
-#custom-cut.bg3  { color: @bg_3; }
-
-/* restart a block after a gap: a left wedge whose ink is the block colour and
- * whose background is transparent, so nothing is painted over the scrim. Use
- * this — never custom/in#bgN — at the first module of a cluster. */
-#custom-from.bg2 { color: @bg_2; }
+#custom-from.bg1 { color: @bg_1; }
 
 /* The badge's two wedges carry bg_3, so the accent block grows out of the cpu
  * block and tapers back into the date block. With a transparent background they
@@ -106,16 +115,69 @@ window#waybar > box {
 /* -------------------------------------------------------------- workspaces */
 
 #workspaces {
-    background-color: @bg_1;
-    padding: 0 4px;
+    background: transparent;
+    padding: 0;
 }
 
 #workspaces button {
-    padding: 0 20px;
+    min-width: 38px;
+    padding: 0 8px;
     margin: 0;
     background: transparent;
+    border: none;
+    box-shadow: none;
     color: @fg;
     font-size: 15px;
+}
+
+/* The workspaces are the left cluster: one tread per workspace, bg_3 at the
+ * screen's left edge stepping down to bg_1 beside the centre gap. Past the
+ * third they stay on bg_1 and read as one band. Both outer ends of the group
+ * are flat, so the cluster reads as a rectangular tab. */
+#workspaces button:nth-child(1) { background-color: @bg_3; }
+
+/* The seam between two treads is a right-pointing wedge of the previous
+ * tread's colour, painted as a 14 x 30 SVG (Powerline ink is 0.529 em wide at
+ * the 23.7 px divider size, rounded to 14 px). The files are assets because
+ * GTK cannot load a data: URI here, and url() cannot reference @bg_3, so the
+ * three fills are the bg_1 / bg_2 / bg_3 values from the palette above — keep
+ * them in step if the palette changes. */
+#workspaces button:nth-child(2) {
+    background-color: @bg_2;
+    background-image: url("wedge-bg3.svg");
+    background-size: 14px 30px;
+    background-position: left top;
+    background-repeat: no-repeat;
+}
+#workspaces button:nth-child(n+3) {
+    background-color: @bg_1;
+    background-image: url("wedge-bg2.svg");
+    background-size: 14px 30px;
+    background-position: left top;
+    background-repeat: no-repeat;
+}
+
+/* The last tread closes with a point in its own colour: the tread stops 14 px
+ * before the button's right edge and a wedge of the same colour fills the rest,
+ * so the group tapers into the scrim the way every other block does. */
+#workspaces button:last-child {
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+#workspaces button:last-child:nth-child(1) {
+    background-image: linear-gradient(@bg_3, @bg_3), url("wedge-bg3.svg");
+    background-size: calc(100% - 14px) 100%, 14px 30px;
+    background-position: left top, right top;
+}
+#workspaces button:last-child:nth-child(2) {
+    background-image: url("wedge-bg3.svg"), linear-gradient(@bg_2, @bg_2), url("wedge-bg2.svg");
+    background-size: 14px 30px, calc(100% - 14px) 100%, 14px 30px;
+    background-position: left top, left top, right top;
+}
+#workspaces button:last-child:nth-child(n+3) {
+    background-image: url("wedge-bg2.svg"), linear-gradient(@bg_1, @bg_1), url("wedge-bg1.svg");
+    background-size: 14px 30px, calc(100% - 14px) 100%, 14px 30px;
+    background-position: left top, left top, right top;
 }
 
 #workspaces button:hover {
@@ -124,7 +186,7 @@ window#waybar > box {
 
 #workspaces button.active {
     color: @accent;
-    font-size: 20px;
+    font-weight: bold;
 }
 
 #workspaces button.urgent {
@@ -205,10 +267,13 @@ window#waybar > box {
 }
 
 #pulseaudio {
+    background-color: @bg_1;
+}
+
+#custom-mic {
     background-color: @bg_2;
 }
 
-#custom-mic,
 #custom-updates {
     background-color: @bg_3;
 }
@@ -224,9 +289,8 @@ window#waybar > box {
     -gtk-icon-effect: highlight;
 }
 
-/* The power glyph closes the right-hand ribbon: same bg_3 as the tray, accent
- * ink, and the cluster's cut wedge ends it at the screen edge. Floating it on
- * the scrim left a stranded icon and an unresolved right edge. */
+/* The power glyph sits inside the right cluster's bg_3 block, beside the tray,
+ * before the block tapers into the scrim with custom/cut#bg3. */
 #custom-power {
     background-color: @bg_3;
     color: @accent;
