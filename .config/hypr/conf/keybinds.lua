@@ -237,3 +237,7 @@ bind("CTRL + ALT + SHIFT + R", hl.dsp.exec_cmd(DOT .. "/scripts/rotate-active-mo
 -- Recovery keybind to force display power on (DPMS wake for HDMI/DP-to-VGA adapter)
 bind(mainMod .. " + SHIFT + D", hl.dsp.dpms("on"), { description = "Force DPMS display power on" })
 
+-- Voxtype push-to-talk dictation: hold Super+` to record, release to transcribe and type.
+bind(mainMod .. " + grave", hl.dsp.exec_cmd("voxtype record start"), { description = "Dictation: start recording" })
+bind(mainMod .. " + grave", hl.dsp.exec_cmd("voxtype record stop"), { release = true, description = "Dictation: stop and transcribe" })
+
